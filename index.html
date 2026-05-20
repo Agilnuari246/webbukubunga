@@ -1,0 +1,2288 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LIRA - Literasi Rakyat</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --cream: #fdf6ec;
+        --warm-brown: #7b4f2e;
+        --deep-green: #1a4a3a;
+        --sage: #5a8a72;
+        --gold: #c89a3c;
+        --light-gold: #f5e4bb;
+        --text-dark: #1c1c1c;
+        --text-mid: #5a5a5a;
+        --text-light: #8a8a8a;
+        --white: #ffffff;
+        --border: #e8ddd0;
+        --red-star: #e07a3a;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--cream);
+        color: var(--text-dark);
+        min-height: 100vh;
+      }
+
+      nav {
+        background: var(--deep-green);
+        padding: 0 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .logo-icon {
+        width: 36px;
+        height: 36px;
+        background: var(--gold);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Playfair Display", serif;
+        font-weight: 700;
+        font-size: 16px;
+        color: var(--deep-green);
+      }
+      .logo-text {
+        font-family: "Playfair Display", serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--white);
+      }
+      .logo-sub {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.6);
+        font-weight: 300;
+        letter-spacing: 0.05em;
+      }
+
+      .nav-menu-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+      }
+      .nav-links {
+        display: flex;
+        gap: 1.5rem;
+        list-style: none;
+      }
+      .nav-links a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 400;
+        transition: color 0.2s;
+        cursor: pointer;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--gold);
+      }
+
+      .nav-search {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 24px;
+        padding: 6px 14px;
+      }
+      .nav-search input {
+        background: none;
+        border: none;
+        outline: none;
+        color: var(--white);
+        font-size: 14px;
+        width: 150px;
+        font-family: "DM Sans", sans-serif;
+      }
+      .nav-search input::placeholder {
+        color: rgba(255, 255, 255, 0.4);
+      }
+      .nav-search svg {
+        width: 16px;
+        height: 16px;
+        stroke: rgba(255, 255, 255, 0.5);
+        flex-shrink: 0;
+      }
+
+      .menu-toggle {
+        display: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--white);
+        padding: 4px;
+      }
+      .menu-toggle svg {
+        width: 24px;
+        height: 24px;
+        stroke: currentColor;
+      }
+
+      .hero {
+        background: linear-gradient(135deg, var(--deep-green) 0%, #2d6b54 100%);
+        padding: 4rem 2rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      }
+      .hero h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 2.8rem;
+        color: var(--white);
+        margin-bottom: 0.5rem;
+        position: relative;
+      }
+      .hero p {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 16px;
+        margin-bottom: 2rem;
+        position: relative;
+      }
+      .hero-search {
+        display: flex;
+        max-width: 520px;
+        margin: 0 auto;
+        background: var(--white);
+        border-radius: 40px;
+        overflow: hidden;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        position: relative;
+      }
+      .hero-search input {
+        flex: 1;
+        border: none;
+        outline: none;
+        padding: 14px 20px;
+        font-size: 15px;
+        font-family: "DM Sans", sans-serif;
+      }
+      .hero-search button {
+        background: var(--gold);
+        border: none;
+        padding: 14px 24px;
+        cursor: pointer;
+        color: var(--deep-green);
+        font-weight: 600;
+        font-size: 14px;
+        font-family: "DM Sans", sans-serif;
+        transition: background 0.2s;
+      }
+      .hero-search button:hover {
+        background: #d4a840;
+      }
+      .hero-stats {
+        display: flex;
+        justify-content: center;
+        gap: 4rem;
+        margin-top: 2.5rem;
+        position: relative;
+      }
+      .stat {
+        text-align: center;
+      }
+      .stat-num {
+        font-family: "Playfair Display", serif;
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: var(--gold);
+      }
+      .stat-label {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.6);
+        margin-top: 2px;
+      }
+
+      .main {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        gap: 0;
+        min-height: calc(100vh - 64px);
+      }
+
+      .sidebar {
+        background: var(--white);
+        border-right: 1px solid var(--border);
+        padding: 2rem 1.5rem;
+        position: sticky;
+        top: 64px;
+        height: calc(100vh - 64px);
+        overflow-y: auto;
+      }
+      .sidebar h3 {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--text-light);
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+      .category-list {
+        list-style: none;
+      }
+      .category-list li {
+        margin-bottom: 2px;
+      }
+      .category-list a {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 10px;
+        border-radius: 8px;
+        text-decoration: none;
+        color: var(--text-mid);
+        font-size: 14px;
+        transition: all 0.15s;
+        cursor: pointer;
+      }
+      .category-list a:hover {
+        background: var(--cream);
+        color: var(--deep-green);
+      }
+      .category-list a.active {
+        background: var(--light-gold);
+        color: var(--warm-brown);
+        font-weight: 500;
+      }
+      .cat-count {
+        font-size: 12px;
+        color: var(--text-light);
+        background: var(--cream);
+        padding: 1px 7px;
+        border-radius: 20px;
+      }
+      .category-list a.active .cat-count {
+        background: var(--gold);
+        color: var(--white);
+      }
+      .filter-section {
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border);
+      }
+      .filter-title {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--text-light);
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+      }
+      .filter-options {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .filter-opt {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        font-size: 14px;
+        color: var(--text-mid);
+      }
+      .filter-opt input[type="checkbox"] {
+        accent-color: var(--deep-green);
+        width: 14px;
+        height: 14px;
+      }
+
+      .sidebar-toggle-btn {
+        display: none;
+        width: 100%;
+        background: var(--white);
+        border: 1px solid var(--border);
+        padding: 12px;
+        border-radius: 8px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--deep-green);
+        cursor: pointer;
+        margin-bottom: 1rem;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .content {
+        padding: 2rem;
+      }
+      .content-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.5rem;
+        gap: 1rem;
+      }
+      .content-header h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.6rem;
+      }
+      .content-controls {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      .sort-select {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-size: 13px;
+        font-family: "DM Sans", sans-serif;
+        color: var(--text-mid);
+        background: var(--white);
+        cursor: pointer;
+        outline: none;
+      }
+      .view-toggle {
+        display: flex;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .view-btn {
+        background: var(--white);
+        border: none;
+        padding: 8px 12px;
+        cursor: pointer;
+        color: var(--text-light);
+        transition: all 0.15s;
+      }
+      .view-btn.active {
+        background: var(--deep-green);
+        color: var(--white);
+      }
+      .view-btn svg {
+        width: 16px;
+        height: 16px;
+        display: block;
+      }
+
+      .book-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 1.5rem;
+      }
+      .book-card {
+        background: var(--white);
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        overflow: hidden;
+        cursor: pointer;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+      .book-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+      }
+      .book-cover {
+        width: 100%;
+        aspect-ratio: 3/4;
+        position: relative;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+      .book-cover-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Playfair Display", serif;
+        font-size: 14px;
+        text-align: center;
+        padding: 1rem;
+        line-height: 1.4;
+      }
+      .book-badge {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        background: var(--deep-green);
+        color: var(--white);
+        font-size: 10px;
+        font-weight: 600;
+        padding: 3px 8px;
+        border-radius: 20px;
+      }
+      .book-info {
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+        justify-content: space-between;
+      }
+      .book-title {
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 4px;
+        line-height: 1.3;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .book-author {
+        font-size: 12px;
+        color: var(--text-light);
+        margin-bottom: 8px;
+      }
+      .book-rating {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin-top: auto;
+      }
+      .stars {
+        color: var(--red-star);
+        font-size: 11px;
+      }
+      .rating-num {
+        font-size: 11px;
+        color: var(--text-light);
+      }
+
+      .book-list-item {
+        background: var(--white);
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        display: flex;
+        gap: 1.5rem;
+        padding: 1.25rem;
+        cursor: pointer;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .book-list-item:hover {
+        transform: translateX(4px);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      }
+      .book-list-cover {
+        width: 80px;
+        height: 110px;
+        border-radius: 8px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Playfair Display", serif;
+        font-size: 12px;
+        text-align: center;
+        padding: 8px;
+        line-height: 1.3;
+      }
+      .book-list-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .book-list-info .book-title {
+        font-size: 16px;
+        margin-bottom: 4px;
+      }
+      .book-list-info .book-author {
+        font-size: 13px;
+        margin-bottom: 8px;
+      }
+      .book-list-meta {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 8px;
+      }
+      .meta-tag {
+        font-size: 11px;
+        padding: 3px 10px;
+        border-radius: 20px;
+        background: var(--cream);
+        color: var(--text-mid);
+        border: 1px solid var(--border);
+      }
+
+      .detail-page {
+        display: none;
+        padding: 2.5rem 2rem;
+      }
+      .back-btn {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--deep-green);
+        font-weight: 500;
+        font-size: 14px;
+        cursor: pointer;
+        margin-bottom: 2rem;
+        text-decoration: none;
+        border: none;
+        background: none;
+        padding: 0;
+        font-family: "DM Sans", sans-serif;
+      }
+      .back-btn:hover {
+        color: var(--sage);
+      }
+      .back-btn svg {
+        width: 18px;
+        height: 18px;
+        stroke: currentColor;
+      }
+      .detail-layout {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        gap: 3rem;
+      }
+      .detail-cover-wrapper {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      .detail-cover {
+        width: 100%;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.15);
+        aspect-ratio: 3/4;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .detail-meta h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 2.4rem;
+        margin-bottom: 6px;
+        line-height: 1.2;
+      }
+      .detail-theme {
+        font-size: 14px;
+        color: var(--sage);
+        font-weight: 500;
+        margin-bottom: 12px;
+      }
+      .detail-rating {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 2rem;
+      }
+      .detail-rating .stars {
+        font-size: 18px;
+      }
+      .detail-rating .rating-num {
+        font-size: 14px;
+        color: var(--text-mid);
+      }
+      .meta-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 2rem;
+      }
+      .meta-table td {
+        padding: 10px 0;
+        font-size: 14px;
+        border-bottom: 1px solid var(--border);
+      }
+      .meta-table td:first-child {
+        color: var(--text-light);
+        width: 120px;
+      }
+      .meta-table td:last-child {
+        font-weight: 500;
+      }
+      .synopsis {
+        margin-bottom: 2rem;
+      }
+      .synopsis h3 {
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-light);
+        margin-bottom: 8px;
+      }
+      .synopsis p {
+        font-size: 15px;
+        line-height: 1.7;
+        color: var(--text-mid);
+      }
+      .action-btns {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btn-primary {
+        background: var(--deep-green);
+        color: var(--white);
+        border: none;
+        padding: 12px 24px;
+        border-radius: 10px;
+        font-family: "DM Sans", sans-serif;
+        font-weight: 500;
+        font-size: 14px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: background 0.2s;
+      }
+      .btn-primary:hover {
+        background: #2d6b54;
+      }
+      .btn-secondary {
+        background: var(--white);
+        color: var(--deep-green);
+        border: 2px solid var(--deep-green);
+        padding: 11px 24px;
+        border-radius: 10px;
+        font-family: "DM Sans", sans-serif;
+        font-weight: 500;
+        font-size: 14px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.2s;
+      }
+      .btn-secondary:hover {
+        background: var(--deep-green);
+        color: var(--white);
+      }
+      .btn-icon {
+        background: var(--cream);
+        color: var(--text-mid);
+        border: 1px solid var(--border);
+        padding: 11px 16px;
+        border-radius: 10px;
+        font-family: "DM Sans", sans-serif;
+        font-weight: 500;
+        font-size: 14px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.2s;
+      }
+      .btn-icon:hover {
+        background: var(--border);
+      }
+      .btn-icon svg {
+        width: 18px;
+        height: 18px;
+      }
+      .share-section {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .share-label {
+        font-size: 13px;
+        color: var(--text-light);
+      }
+      .share-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .share-fb {
+        background: #1877f2;
+      }
+      .share-tw {
+        background: #1da1f2;
+      }
+      .share-wa {
+        background: #25d366;
+      }
+      .share-btn svg {
+        width: 16px;
+        height: 16px;
+        fill: white;
+      }
+
+      .book-nav {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--border);
+        gap: 1rem;
+      }
+      .book-nav-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        padding: 12px 16px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--white);
+        font-size: 13px;
+        transition: all 0.2s;
+        width: 48%;
+      }
+      .book-nav-item:hover {
+        border-color: var(--sage);
+        background: var(--cream);
+      }
+      .book-nav-item svg {
+        width: 18px;
+        height: 18px;
+        stroke: var(--text-light);
+        flex-shrink: 0;
+      }
+      .book-nav-label {
+        font-size: 11px;
+        color: var(--text-light);
+        margin-bottom: 2px;
+      }
+      .book-nav-title {
+        font-weight: 500;
+        color: var(--text-dark);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .comments-section {
+        margin-top: 3rem;
+        padding-top: 2.5rem;
+        border-top: 1px solid var(--border);
+      }
+      .comments-section h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+      .comment-form {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+      }
+      .comment-form textarea {
+        width: 100%;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 12px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        resize: none;
+        outline: none;
+        color: var(--text-dark);
+        background: var(--cream);
+      }
+      .comment-form textarea:focus {
+        border-color: var(--sage);
+      }
+      .comment-form-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 12px;
+        gap: 1rem;
+      }
+      .star-rate {
+        display: flex;
+        gap: 4px;
+      }
+      .star-rate span {
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--border);
+        transition: color 0.1s;
+      }
+      .star-rate span.active {
+        color: var(--red-star);
+      }
+      .submit-comment {
+        background: var(--deep-green);
+        color: var(--white);
+        border: none;
+        padding: 10px 24px;
+        border-radius: 8px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        cursor: pointer;
+        transition: background 0.2s;
+        white-shrink: 0;
+      }
+      .submit-comment:hover {
+        background: #2d6b54;
+      }
+      .comment-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+      .comment-item {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.25rem;
+      }
+      .comment-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+        gap: 1rem;
+      }
+      .comment-user {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--light-gold);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        font-size: 14px;
+        color: var(--warm-brown);
+        flex-shrink: 0;
+      }
+      .comment-name {
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .comment-date {
+        font-size: 12px;
+        color: var(--text-light);
+      }
+      .comment-stars {
+        font-size: 13px;
+        color: var(--red-star);
+        white-space: nowrap;
+      }
+      .comment-text {
+        font-size: 14px;
+        color: var(--text-mid);
+        line-height: 1.6;
+      }
+
+      .dummy-page {
+        display: none;
+        padding: 4rem 2rem;
+        text-align: center;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .dummy-page h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 2.5rem;
+        color: var(--deep-green);
+        margin-bottom: 1rem;
+      }
+      .dummy-page p {
+        color: var(--text-mid);
+        font-size: 16px;
+        line-height: 1.6;
+        margin-bottom: 2rem;
+      }
+
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 200;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+      }
+      .modal-overlay.open {
+        display: flex;
+      }
+      .modal-box {
+        background: var(--white);
+        border-radius: 16px;
+        padding: 1.5rem;
+        width: 100%;
+        max-width: 640px;
+        position: relative;
+      }
+      .modal-close {
+        position: absolute;
+        top: 12px;
+        right: 16px;
+        background: none;
+        border: none;
+        font-size: 28px;
+        cursor: pointer;
+        color: var(--text-light);
+        line-height: 1;
+      }
+      .modal-close:hover {
+        color: var(--text-dark);
+      }
+      .modal-title {
+        font-family: "Playfair Display", serif;
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+        padding-right: 2rem;
+      }
+      .modal-video {
+        width: 100%;
+        aspect-ratio: 16/9;
+        background: #111;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 14px;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .play-icon {
+        font-size: 48px;
+        color: rgba(255, 255, 255, 0.3);
+      }
+
+      .empty-state {
+        grid-column: 1/-1;
+        text-align: center;
+        padding: 4rem 2rem;
+        color: var(--text-light);
+      }
+      .empty-state .icon {
+        font-size: 48px;
+        margin-bottom: 1rem;
+      }
+      .empty-state h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.2rem;
+        color: var(--text-mid);
+        margin-bottom: 0.5rem;
+      }
+
+      @media (max-width: 1024px) {
+        .main {
+          grid-template-columns: 220px 1fr;
+        }
+        .hero h1 {
+          font-size: 2.2rem;
+        }
+        .detail-layout {
+          gap: 2rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        nav {
+          padding: 0 1.5rem;
+        }
+        .menu-toggle {
+          display: block;
+        }
+
+        .nav-menu-wrapper {
+          position: fixed;
+          top: 64px;
+          left: -100%;
+          width: 280px;
+          height: calc(100vh - 64px);
+          background: var(--deep-green);
+          flex-direction: column;
+          align-items: stretch;
+          gap: 2rem;
+          padding: 2rem 1.5rem;
+          transition: left 0.3s ease;
+          border-top: 1px solid rgba(255, 255, 255, 0.1);
+          box-shadow: 4px 0 15px rgba(0, 0, 0, 0.2);
+          overflow-y: auto;
+        }
+        .nav-menu-wrapper.active {
+          left: 0;
+        }
+        .nav-links {
+          flex-direction: column;
+          gap: 1.25rem;
+        }
+        .nav-links a {
+          font-size: 16px;
+          display: block;
+          padding: 4px 0;
+        }
+        .nav-search {
+          width: 100%;
+        }
+        .nav-search input {
+          width: 100%;
+        }
+
+        .main {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          display: none;
+          position: static;
+          height: auto;
+          padding: 1.5rem;
+          border-right: none;
+          border-bottom: 1px solid var(--border);
+          background: var(--white);
+        }
+        .sidebar.active {
+          display: block;
+        }
+
+        .sidebar-toggle-btn {
+          display: flex;
+        }
+
+        .hero {
+          padding: 3rem 1.5rem;
+        }
+        .hero h1 {
+          font-size: 1.8rem;
+        }
+        .hero-stats {
+          gap: 2rem;
+          flex-wrap: wrap;
+        }
+        .stat-num {
+          font-size: 1.8rem;
+        }
+
+        .content {
+          padding: 1.5rem;
+        }
+        .content-header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .content-controls {
+          width: 100%;
+          justify-content: space-between;
+        }
+
+        .detail-page {
+          padding: 2rem 1.5rem;
+        }
+        .detail-layout {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+        .detail-cover {
+          max-width: 260px;
+          margin: 0 auto;
+        }
+        .detail-meta h1 {
+          font-size: 1.8rem;
+        }
+
+        .book-nav-item {
+          padding: 10px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        nav {
+          padding: 0 1rem;
+        }
+        .hero h1 {
+          font-size: 1.5rem;
+        }
+        .hero p {
+          font-size: 14px;
+        }
+        .hero-stats {
+          gap: 1rem;
+        }
+        .stat {
+          flex: 1;
+          min-width: 40%;
+        }
+        .book-grid {
+          grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+          gap: 1rem;
+        }
+        .book-list-item {
+          gap: 1rem;
+          padding: 1rem;
+        }
+        .book-list-cover {
+          width: 65px;
+          height: 90px;
+          font-size: 11px;
+        }
+        .book-list-info .book-title {
+          font-size: 14px;
+        }
+        .comment-form-footer {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .submit-comment {
+          width: 100%;
+          text-align: center;
+        }
+        .book-nav {
+          flex-direction: column;
+        }
+        .book-nav-item {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo" onclick="navigateTo('beranda')">
+        <div class="logo-icon">L</div>
+        <div>
+          <div class="logo-text">LIRA</div>
+          <div class="logo-sub">Literasi Rakyat</div>
+        </div>
+      </div>
+
+      <div class="nav-menu-wrapper" id="navMenuWrapper">
+        <ul class="nav-links">
+          <li>
+            <a
+              class="nav-item-link active"
+              onclick="navigateTo('beranda', this)"
+              >Beranda</a
+            >
+          </li>
+          <li>
+            <a class="nav-item-link" onclick="navigateTo('koleksi', this)"
+              >Koleksi</a
+            >
+          </li>
+          <li>
+            <a class="nav-item-link" onclick="navigateTo('majalah', this)"
+              >Majalah</a
+            >
+          </li>
+          <li>
+            <a class="nav-item-link" onclick="navigateTo('pojok-baca', this)"
+              >Pojok Baca</a
+            >
+          </li>
+          <li>
+            <a class="nav-item-link" onclick="navigateTo('kontak', this)"
+              >Kontak</a
+            >
+          </li>
+        </ul>
+        <div class="nav-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+          <input
+            type="text"
+            placeholder="Cari buku..."
+            id="navSearchInput"
+            oninput="filterBooks()"
+          />
+        </div>
+      </div>
+
+      <button class="menu-toggle" onclick="toggleMobileMenu()" title="Menu">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke-width="2"
+          stroke="currentColor"
+        >
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </nav>
+
+    <div id="homePage">
+      <div class="hero">
+        <h1>Temukan Buku, Temukan Dunia</h1>
+        <p>Ribuan buku digital gratis untuk seluruh rakyat Indonesia</p>
+        <div class="hero-search">
+          <input
+            type="text"
+            placeholder="Cari judul, penulis, atau tema..."
+            id="heroSearchInput"
+            oninput="filterBooksHero()"
+          />
+          <button onclick="filterBooksHero()">Cari Buku</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-num">850+</div>
+            <div class="stat-label">Koleksi Buku</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">24</div>
+            <div class="stat-label">Kategori</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">SD–SMA</div>
+            <div class="stat-label">Semua Jenjang</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="main">
+        <button class="sidebar-toggle-btn" onclick="toggleSidebar()">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            width="16"
+            height="16"
+          >
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+          </svg>
+          Filter & Tema Buku
+        </button>
+
+        <aside class="sidebar" id="sidebarFilter">
+          <h3>Tema Buku</h3>
+          <ul class="category-list" id="categoryList"></ul>
+
+          <div class="filter-section">
+            <div class="filter-title">Jenjang</div>
+            <div class="filter-options">
+              <label class="filter-opt"
+                ><input type="checkbox" onchange="filterBooks()" value="SD" />
+                SD</label
+              >
+              <label class="filter-opt"
+                ><input type="checkbox" onchange="filterBooks()" value="SMP" />
+                SMP</label
+              >
+              <label class="filter-opt"
+                ><input type="checkbox" onchange="filterBooks()" value="SMA" />
+                SMA</label
+              >
+              <label class="filter-opt"
+                ><input type="checkbox" onchange="filterBooks()" value="Umum" />
+                Umum</label
+              >
+            </div>
+          </div>
+
+          <div class="filter-section">
+            <div class="filter-title">Format</div>
+            <div class="filter-options">
+              <label class="filter-opt"
+                ><input
+                  type="checkbox"
+                  onchange="filterBooks()"
+                  value="Buku Video"
+                />
+                Buku Video</label
+              >
+              <label class="filter-opt"
+                ><input type="checkbox" onchange="filterBooks()" value="PDF" />
+                PDF</label
+              >
+              <label class="filter-opt"
+                ><input
+                  type="checkbox"
+                  onchange="filterBooks()"
+                  value="Interaktif"
+                />
+                Interaktif</label
+              >
+            </div>
+          </div>
+        </aside>
+
+        <section class="content">
+          <div class="content-header">
+            <h2 id="contentTitle">Semua Buku</h2>
+            <div class="content-controls">
+              <select
+                class="sort-select"
+                id="sortSelect"
+                onchange="filterBooks()"
+              >
+                <option value="default">Urutkan</option>
+                <option value="rating">Rating Tertinggi</option>
+                <option value="title">Judul A–Z</option>
+                <option value="newest">Terbaru</option>
+              </select>
+              <div class="view-toggle">
+                <button
+                  class="view-btn active"
+                  id="btnGrid"
+                  onclick="setView('grid')"
+                  title="Tampilan Grid"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="3" y="3" width="7" height="7" rx="1" />
+                    <rect x="14" y="3" width="7" height="7" rx="1" />
+                    <rect x="3" y="14" width="7" height="7" rx="1" />
+                    <rect x="14" y="14" width="7" height="7" rx="1" />
+                  </svg>
+                </button>
+                <button
+                  class="view-btn"
+                  id="btnList"
+                  onclick="setView('list')"
+                  title="Tampilan List"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <line x1="8" y1="6" x2="21" y2="6" />
+                    <line x1="8" y1="12" x2="21" y2="12" />
+                    <line x1="8" y1="18" x2="21" y2="18" />
+                    <line x1="3" y1="6" x2="3.01" y2="6" />
+                    <line x1="3" y1="12" x2="3.01" y2="12" />
+                    <line x1="3" y1="18" x2="3.01" y2="18" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="book-grid" id="bookGrid"></div>
+        </section>
+      </div>
+    </div>
+
+    <div id="detailPage" class="detail-page">
+      <button class="back-btn" onclick="navigateTo('beranda')">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+          <path d="M19 12H5M12 5l-7 7 7 7" />
+        </svg>
+        Kembali ke Koleksi
+      </button>
+
+      <div class="detail-layout">
+        <div class="detail-cover-wrapper">
+          <div class="detail-cover" id="detailCover"></div>
+          <div class="share-section">
+            <span class="share-label">Bagikan:</span>
+            <button class="share-btn share-fb" title="Bagikan ke Facebook">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"
+                />
+              </svg>
+            </button>
+            <button class="share-btn share-tw" title="Bagikan ke Twitter">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"
+                />
+              </svg>
+            </button>
+            <button class="share-btn share-wa" title="Bagikan ke WhatsApp">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="detail-meta">
+          <div class="detail-theme" id="detailTheme"></div>
+          <h1 id="detailTitle"></h1>
+          <div class="detail-rating">
+            <span class="stars" id="detailStars"></span>
+            <span class="rating-num" id="detailRatingNum"></span>
+          </div>
+          <table class="meta-table">
+            <tbody id="metaTable"></tbody>
+          </table>
+          <div class="synopsis">
+            <h3>Sinopsis</h3>
+            <p id="detailSynopsis"></p>
+          </div>
+          <div class="action-btns">
+            <button class="btn-primary" onclick="openVideoModal()">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                width="18"
+                height="18"
+              >
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+              Lihat Video
+            </button>
+            <button class="btn-secondary">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                width="18"
+                height="18"
+              >
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Unduh Buku
+            </button>
+            <button class="btn-icon" id="btnSave" onclick="toggleSave()">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                width="18"
+                height="18"
+              >
+                <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z" />
+              </svg>
+              Simpan
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-nav">
+        <div class="book-nav-item" onclick="showPrev()" id="prevBook">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+            <path d="M19 12H5M12 5l-7 7 7 7" />
+          </svg>
+          <div style="overflow: hidden">
+            <div class="book-nav-label">Sebelumnya</div>
+            <div class="book-nav-title" id="prevTitle"></div>
+          </div>
+        </div>
+        <div
+          class="book-nav-item"
+          onclick="showNext()"
+          id="nextBook"
+          style="text-align: right; flex-direction: row-reverse"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+          <div style="overflow: hidden">
+            <div class="book-nav-label">Berikutnya</div>
+            <div class="book-nav-title" id="nextTitle"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="comments-section">
+        <h2 id="commentsTitle">Komentar (0)</h2>
+
+        <div class="comment-form">
+          <textarea
+            rows="3"
+            placeholder="Tulis komentarmu tentang buku ini..."
+            id="commentInput"
+          ></textarea>
+          <div class="comment-form-footer">
+            <div>
+              <div
+                style="
+                  font-size: 12px;
+                  color: var(--text-light);
+                  margin-bottom: 4px;
+                "
+              >
+                Rating kamu:
+              </div>
+              <div class="star-rate" id="starRate">
+                <span onclick="setRating(1)">★</span>
+                <span onclick="setRating(2)">★</span>
+                <span onclick="setRating(3)">★</span>
+                <span onclick="setRating(4)">★</span>
+                <span onclick="setRating(5)">★</span>
+              </div>
+            </div>
+            <button class="submit-comment" onclick="submitComment()">
+              Kirim Komentar
+            </button>
+          </div>
+        </div>
+
+        <div class="comment-list" id="commentList"></div>
+      </div>
+    </div>
+
+    <div id="koleksiPage" class="dummy-page">
+      <h1>Koleksi Buku</h1>
+      <p>
+        Halaman ini berisi daftar seluruh koleksi arsip pustaka LIRA secara
+        komprehensif. Fitur sinkronisasi katalog tingkat lanjut sedang
+        disiapkan.
+      </p>
+      <button
+        class="btn-primary"
+        style="margin: 0 auto"
+        onclick="navigateTo('beranda')"
+      >
+        Kembali ke Beranda
+      </button>
+    </div>
+
+    <div id="majalahPage" class="dummy-page">
+      <h1>Majalah Digital</h1>
+      <p>
+        Edisi majalah bulanan, artikel literasi rakyat, dan buletin pendidikan
+        terbaru dapat Anda unduh dan baca di sini setelah rilis resmi.
+      </p>
+      <button
+        class="btn-primary"
+        style="margin: 0 auto"
+        onclick="navigateTo('beranda')"
+      >
+        Kembali ke Beranda
+      </button>
+    </div>
+
+    <div id="pojokBacaPage" class="dummy-page">
+      <h1>Pojok Baca</h1>
+      <p>
+        Ruang interaktif dan forum diskusi rakyat untuk bertukar pikiran
+        mengenai buku-buku lokal, fabel nusantara, serta karya tulis komunitas.
+      </p>
+      <button
+        class="btn-primary"
+        style="margin: 0 auto"
+        onclick="navigateTo('beranda')"
+      >
+        Kembali ke Beranda
+      </button>
+    </div>
+
+    <div id="kontakPage" class="dummy-page">
+      <h1>Hubungi Kami</h1>
+      <p>
+        Punya pertanyaan, saran, atau ingin mendonasikan buku digital? Tim
+        dukungan Literasi Rakyat siap melayani Anda melalui saluran komunikasi
+        kami.
+      </p>
+      <button
+        class="btn-primary"
+        style="margin: 0 auto"
+        onclick="navigateTo('beranda')"
+      >
+        Kembali ke Beranda
+      </button>
+    </div>
+
+    <div
+      class="modal-overlay"
+      id="videoModal"
+      onclick="closeModalOutside(event)"
+    >
+      <div class="modal-box">
+        <button class="modal-close" onclick="closeVideoModal()">×</button>
+        <div class="modal-title" id="modalTitle"></div>
+        <div class="modal-video">
+          <div class="play-icon">▶</div>
+          <div>Video sedang diputar...</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const COLORS = [
+        ["#E8F4E8", "#1A4A3A"],
+        ["#FEF3E2", "#7B4F2E"],
+        ["#E8F0FE", "#2D4A8A"],
+        ["#FCE4EC", "#8B2252"],
+        ["#E0F7FA", "#006064"],
+        ["#F3E5F5", "#6A1B9A"],
+        ["#E8EAF6", "#283593"],
+        ["#FFF3E0", "#E65100"],
+        ["#F1F8E9", "#33691E"],
+        ["#FBE9E7", "#BF360C"],
+      ];
+
+      const CATEGORIES = [
+        "Semua",
+        "Alam dan Lingkungan",
+        "Petualangan",
+        "Anak Indonesia",
+        "Tokoh Indonesia",
+        "Cerita Rakyat",
+        "Bahasa",
+        "Keberagaman",
+        "Seni dan Budaya",
+        "Kebencanaan",
+        "Kesehatan",
+        "Arsitektur",
+        "Kuliner",
+        "Hewan dan Tumbuhan",
+        "Ekonomi Kreatif",
+        "Tata Surya",
+      ];
+
+      const CAT_COUNTS = {
+        Semua: 850,
+        "Alam dan Lingkungan": 66,
+        Petualangan: 72,
+        "Anak Indonesia": 334,
+        "Tokoh Indonesia": 18,
+        "Cerita Rakyat": 155,
+        Bahasa: 3,
+        Keberagaman: 29,
+        "Seni dan Budaya": 60,
+        Kebencanaan: 16,
+        Kesehatan: 29,
+        Arsitektur: 13,
+        Kuliner: 66,
+        "Hewan dan Tumbuhan": 61,
+        "Ekonomi Kreatif": 11,
+        "Tata Surya": 0,
+      };
+
+      const BOOKS = [
+        {
+          id: 1,
+          title: "Tiga Keranjang Ikan",
+          author: "Indah Darmastuti",
+          illustrator: "Zahra Azkiya Nabila",
+          category: "Anak Indonesia",
+          jenjang: "SD",
+          bahasa: "Indonesia",
+          format: "Buku Video",
+          rating: 2.7,
+          badge: "B2",
+          color: 0,
+          synopsis:
+            "Kisah tentang tiga keranjang ikan yang membawa pelajaran hidup berharga bagi anak-anak Indonesia.",
+          comments: [
+            {
+              name: "Indah Permatasari",
+              date: "24 Feb 2026",
+              rating: 5,
+              text: "Cerita dan ilustrasinya sangat baguuuss",
+              initials: "IP",
+            },
+            {
+              name: "Ahmad Rizki",
+              date: "20 Jan 2026",
+              rating: 3,
+              text: "Bagus tapi ceritanya agak singkat",
+              initials: "AR",
+            },
+          ],
+        },
+        {
+          id: 2,
+          title: "Petualangan Si Kancil",
+          author: "Dewi Lestari",
+          illustrator: "Budi Santoso",
+          category: "Petualangan",
+          jenjang: "SD",
+          bahasa: "Indonesia",
+          format: "PDF",
+          rating: 4.1,
+          badge: "B1",
+          color: 1,
+          synopsis:
+            "Kancil yang cerdik menghadapi berbagai rintangan di hutan belantara. Sebuah kisah petualangan seru penuh nilai moral.",
+          comments: [
+            {
+              name: "Sari Wulandari",
+              date: "15 Mar 2026",
+              rating: 4,
+              text: "Anak saya suka banget sama cerita kancil ini!",
+              initials: "SW",
+            },
+          ],
+        },
+        {
+          id: 3,
+          title: "Gunung Berapi Nusantara",
+          author: "Prof. Hendra Wijaya",
+          illustrator: "Tim Grafis LIPI",
+          category: "Alam dan Lingkungan",
+          jenjang: "SMP",
+          bahasa: "Indonesia",
+          format: "Interaktif",
+          rating: 4.5,
+          badge: "C1",
+          color: 2,
+          synopsis:
+            "Menjelajahi keajaiban geologi Indonesia melalui infografis interaktif dan fakta sains yang menarik.",
+          comments: [],
+        },
+        {
+          id: 4,
+          title: "Batik Nusantara",
+          author: "Ratu Selvi Agnesia",
+          illustrator: "Studio Wastra",
+          category: "Seni dan Budaya",
+          jenjang: "Umum",
+          bahasa: "Indonesia",
+          format: "PDF",
+          rating: 4.8,
+          badge: "C2",
+          color: 3,
+          synopsis:
+            "Mengupas tuntas motif, makna, dan teknik pembuatan batik dari berbagai penjuru nusantara.",
+          comments: [
+            {
+              name: "Maya Purnama",
+              date: "10 Mar 2026",
+              rating: 5,
+              text: "Sangat informatif dan kaya warna!",
+              initials: "MP",
+            },
+            {
+              name: "Dian Rahayu",
+              date: "5 Feb 2026",
+              rating: 5,
+              text: "Referensi terbaik untuk belajar batik",
+              initials: "DR",
+            },
+          ],
+        },
+        {
+          id: 5,
+          title: "Kue-Kue Tradisional",
+          author: "Chef Nuraini",
+          illustrator: "Foto Studio",
+          category: "Kuliner",
+          jenjang: "Umum",
+          bahasa: "Indonesia",
+          format: "PDF",
+          rating: 3.9,
+          badge: "B2",
+          color: 4,
+          synopsis:
+            "Resep dan sejarah di balik kue tradisional Indonesia yang hampir punah. Lestarikan lewat dapur kita.",
+          comments: [],
+        },
+        {
+          id: 6,
+          title: "Diponegoro Pahlawanku",
+          author: "Sejarawan Arif Rahman",
+          illustrator: "Tim Ilustrasi",
+          category: "Tokoh Indonesia",
+          jenjang: "SMP",
+          bahasa: "Indonesia",
+          format: "Buku Video",
+          rating: 4.3,
+          badge: "B2",
+          color: 5,
+          synopsis:
+            "Kisah heroik Pangeran Diponegoro dalam melawan penjajahan Belanda, dirangkum untuk generasi muda.",
+          comments: [
+            {
+              name: "Rizal Maulana",
+              date: "1 Apr 2026",
+              rating: 4,
+              text: "Sejarah yang dikemas menarik sekali!",
+              initials: "RM",
+            },
+          ],
+        },
+        {
+          id: 7,
+          title: "Malin Kundang",
+          author: "Tim Cerita Rakyat",
+          illustrator: "Anggi Permata",
+          category: "Cerita Rakyat",
+          jenjang: "SD",
+          bahasa: "Indonesia",
+          format: "Buku Video",
+          rating: 4.6,
+          badge: "B1",
+          color: 6,
+          synopsis:
+            "Legenda Malin Kundang dari Sumatera Barat yang abadi, penuh pesan moral tentang bakti kepada orang tua.",
+          comments: [
+            {
+              name: "Putri Handayani",
+              date: "22 Mar 2026",
+              rating: 5,
+              text: "Ilustrasinya cantik banget!",
+              initials: "PH",
+            },
+          ],
+        },
+        {
+          id: 8,
+          title: "Sistem Tata Surya",
+          author: "Dr. Bambang Irawan",
+          illustrator: "Tim Sains Visual",
+          category: "Tata Surya",
+          jenjang: "SMA",
+          bahasa: "Indonesia",
+          format: "Interaktif",
+          rating: 4.2,
+          badge: "C1",
+          color: 7,
+          synopsis:
+            "Eksplorasi interaktif planet-planet di tata surya kita beserta fakta-fakta mengagumkan dunia astronomi.",
+          comments: [],
+        },
+        {
+          id: 9,
+          title: "Keanekaragaman Hayati",
+          author: "Dr. Sri Mulyani",
+          illustrator: "Naturalis Studio",
+          category: "Hewan dan Tumbuhan",
+          jenjang: "SMP",
+          bahasa: "Indonesia",
+          format: "PDF",
+          rating: 4.4,
+          badge: "C1",
+          color: 8,
+          synopsis:
+            "Menelusuri kekayaan flora dan fauna Indonesia yang menjadi warisan alam dunia yang harus dijaga.",
+          comments: [],
+        },
+        {
+          id: 10,
+          title: "Bahasa Daerah Kita",
+          author: "Linggis Agung",
+          illustrator: "Kolektif Budaya",
+          category: "Bahasa",
+          jenjang: "Umum",
+          bahasa: "Indonesia",
+          format: "PDF",
+          rating: 3.5,
+          badge: "B1",
+          color: 9,
+          synopsis:
+            "Mengenal ragam bahasa daerah di Indonesia dan perannya dalam memperkaya kebudayaan nasional.",
+          comments: [],
+        },
+      ];
+
+      let currentCategory = "Semua";
+      let currentView = "grid";
+      let currentBookId = null;
+      let userRating = 0;
+      let savedBooks = new Set();
+
+      function getStars(r) {
+        const full = Math.floor(r);
+        const half = r % 1 >= 0.5;
+        let s = "";
+        for (let i = 0; i < 5; i++) {
+          if (i < full) s += "★";
+          else if (i === full && half) s += "⭑";
+          else s += "☆";
+        }
+        return s;
+      }
+
+      function renderCategories() {
+        const ul = document.getElementById("categoryList");
+        ul.innerHTML = CATEGORIES.map(
+          (c) => `
+    <li>
+      <a class="${c === currentCategory ? "active" : ""}" onclick="selectCategory('${c}')">
+        ${c}
+        <span class="cat-count">${CAT_COUNTS[c]}</span>
+      </a>
+    </li>
+  `,
+        ).join("");
+      }
+
+      function getFilteredBooks() {
+        const searchVal = (
+          document.getElementById("navSearchInput").value ||
+          document.getElementById("heroSearchInput").value ||
+          ""
+        )
+          .toLowerCase()
+          .trim();
+
+        const jenjangChecked = [
+          ...document.querySelectorAll(".filter-opt input[type=checkbox]"),
+        ]
+          .filter(
+            (i) => i.checked && ["SD", "SMP", "SMA", "Umum"].includes(i.value),
+          )
+          .map((i) => i.value);
+
+        const formatChecked = [
+          ...document.querySelectorAll(".filter-opt input[type=checkbox]"),
+        ]
+          .filter(
+            (i) =>
+              i.checked &&
+              ["Buku Video", "PDF", "Interaktif"].includes(i.value),
+          )
+          .map((i) => i.value);
+
+        const sort = document.getElementById("sortSelect").value;
+
+        let filtered = BOOKS.filter((b) => {
+          const catOk =
+            currentCategory === "Semua" || b.category === currentCategory;
+          const searchOk =
+            !searchVal ||
+            b.title.toLowerCase().includes(searchVal) ||
+            b.author.toLowerCase().includes(searchVal) ||
+            b.category.toLowerCase().includes(searchVal);
+          const jenjangOk =
+            jenjangChecked.length === 0 || jenjangChecked.includes(b.jenjang);
+          const formatOk =
+            formatChecked.length === 0 || formatChecked.includes(b.format);
+          return catOk && searchOk && jenjangOk && formatOk;
+        });
+
+        if (sort === "rating") filtered.sort((a, b) => b.rating - a.rating);
+        else if (sort === "title")
+          filtered.sort((a, b) => a.title.localeCompare(b.title));
+
+        return filtered;
+      }
+
+      function renderBooks() {
+        const filtered = getFilteredBooks();
+        const grid = document.getElementById("bookGrid");
+        const label =
+          currentCategory === "Semua" ? "Semua Buku" : currentCategory;
+        document.getElementById("contentTitle").textContent =
+          `${label} (${filtered.length})`;
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+      <div class="empty-state">
+        <div class="icon">📚</div>
+        <h3>Buku tidak ditemukan</h3>
+        <p>Coba kata kunci atau filter yang berbeda</p>
+      </div>`;
+          return;
+        }
+
+        if (currentView === "grid") {
+          grid.removeAttribute("style");
+          grid.innerHTML = filtered
+            .map((b) => {
+              const [bg, fg] = COLORS[b.color % COLORS.length];
+              return `<div class="book-card" onclick="showDetail(${b.id})">
+        <div class="book-cover" style="background:${bg}">
+          <div class="book-cover-placeholder" style="color:${fg}">${b.title}</div>
+          <div class="book-badge">${b.badge}</div>
+        </div>
+        <div class="book-info">
+          <div>
+            <div class="book-title">${b.title}</div>
+            <div class="book-author">${b.author}</div>
+          </div>
+          <div class="book-rating">
+            <span class="stars">${getStars(b.rating)}</span>
+            <span class="rating-num">${b.rating}</span>
+          </div>
+        </div>
+      </div>`;
+            })
+            .join("");
+        } else {
+          grid.style.gridTemplateColumns = "1fr";
+          grid.innerHTML = filtered
+            .map((b) => {
+              const [bg, fg] = COLORS[b.color % COLORS.length];
+              return `<div class="book-list-item" onclick="showDetail(${b.id})">
+        <div class="book-list-cover" style="background:${bg};color:${fg}">${b.title}</div>
+        <div class="book-list-info">
+          <div class="book-title">${b.title}</div>
+          <div class="book-author">oleh ${b.author}</div>
+          <div class="book-list-meta">
+            <span class="meta-tag">${b.jenjang}</span>
+            <span class="meta-tag">${b.format}</span>
+            <span class="meta-tag">${b.category}</span>
+          </div>
+          <div class="book-rating" style="margin-top:6px">
+            <span class="stars">${getStars(b.rating)}</span>
+            <span class="rating-num">${b.rating} dari 5</span>
+          </div>
+        </div>
+      </div>`;
+            })
+            .join("");
+        }
+      }
+
+      function filterBooks() {
+        renderBooks();
+      }
+      function filterBooksHero() {
+        document.getElementById("navSearchInput").value =
+          document.getElementById("heroSearchInput").value;
+        renderBooks();
+      }
+
+      function selectCategory(cat) {
+        currentCategory = cat;
+        renderCategories();
+        renderBooks();
+
+        if (window.innerWidth <= 768) {
+          document.getElementById("sidebarFilter").classList.remove("active");
+        }
+      }
+
+      function setView(v) {
+        currentView = v;
+        document
+          .getElementById("btnGrid")
+          .classList.toggle("active", v === "grid");
+        document
+          .getElementById("btnList")
+          .classList.toggle("active", v === "list");
+        renderBooks();
+      }
+
+      function toggleMobileMenu() {
+        document.getElementById("navMenuWrapper").classList.toggle("active");
+      }
+
+      function toggleSidebar() {
+        document.getElementById("sidebarFilter").classList.toggle("active");
+      }
+
+      function navigateTo(target, element) {
+        const pages = [
+          "homePage",
+          "detailPage",
+          "koleksiPage",
+          "majalahPage",
+          "pojokBacaPage",
+          "kontakPage",
+        ];
+        pages.forEach(
+          (p) => (document.getElementById(p).style.display = "none"),
+        );
+
+        document
+          .querySelectorAll(".nav-item-link")
+          .forEach((link) => link.classList.remove("active"));
+
+        document.getElementById("navMenuWrapper").classList.remove("active");
+
+        if (target === "beranda") {
+          document.getElementById("homePage").style.display = "block";
+          if (element) element.classList.add("active");
+          else {
+            document
+              .querySelectorAll(".nav-item-link")[0]
+              .classList.add("active");
+          }
+        } else if (target === "detail") {
+          document.getElementById("detailPage").style.display = "block";
+        } else if (target === "koleksi") {
+          document.getElementById("koleksiPage").style.display = "block";
+          if (element) element.classList.add("active");
+        } else if (target === "majalah") {
+          document.getElementById("majalahPage").style.display = "block";
+          if (element) element.classList.add("active");
+        } else if (target === "pojok-baca") {
+          document.getElementById("pojokBacaPage").style.display = "block";
+          if (element) element.classList.add("active");
+        } else if (target === "kontak") {
+          document.getElementById("kontakPage").style.display = "block";
+          if (element) element.classList.add("active");
+        }
+        window.scrollTo(0, 0);
+      }
+
+      function showDetail(id) {
+        const book = BOOKS.find((b) => b.id === id);
+        if (!book) return;
+        currentBookId = id;
+
+        navigateTo("detail");
+
+        const [bg, fg] = COLORS[book.color % COLORS.length];
+        document.getElementById("detailCover").style.background = bg;
+        document.getElementById("detailCover").innerHTML = `
+    <div style="color:${fg};font-family:'Playfair Display',serif;font-size:1.3rem;text-align:center;padding:2rem;line-height:1.4">${book.title}</div>`;
+        document.getElementById("detailTheme").textContent = book.category;
+        document.getElementById("detailTitle").textContent = book.title;
+        document.getElementById("detailStars").textContent = getStars(
+          book.rating,
+        );
+        document.getElementById("detailRatingNum").textContent =
+          `${book.rating} dari 5 • ${book.comments.length} ulasan`;
+
+        document.getElementById("metaTable").innerHTML = `
+    <tr><td>Penulis</td><td>${book.author}</td></tr>
+    <tr><td>Ilustrator</td><td>${book.illustrator}</td></tr>
+    <tr><td>Jenjang</td><td>${book.jenjang}</td></tr>
+    <tr><td>Jumlah</td><td>1 halaman</td></tr>
+    <tr><td>Bahasa</td><td>${book.bahasa}</td></tr>
+    <tr><td>Tema</td><td>${book.category}</td></tr>
+    <tr><td>Format</td><td>${book.format}</td></tr>
+  `;
+        document.getElementById("detailSynopsis").textContent = book.synopsis;
+        document.getElementById("modalTitle").textContent = book.title;
+
+        const saved = savedBooks.has(id);
+        document.getElementById("btnSave").innerHTML = `
+    <svg viewBox="0 0 24 24" fill="${saved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" width="18" height="18">
+      <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/>
+    </svg>
+    ${saved ? "Tersimpan" : "Simpan"}`;
+
+        const idx = BOOKS.findIndex((b) => b.id === id);
+        const prev = BOOKS[idx - 1];
+        const next = BOOKS[idx + 1];
+        const prevEl = document.getElementById("prevBook");
+        const nextEl = document.getElementById("nextBook");
+        prevEl.style.display = prev ? "flex" : "none";
+        nextEl.style.display = next ? "flex" : "none";
+        if (prev) document.getElementById("prevTitle").textContent = prev.title;
+        if (next) document.getElementById("nextTitle").textContent = next.title;
+
+        userRating = 0;
+        document.getElementById("commentInput").value = "";
+        updateStarUI();
+        renderComments(book);
+        window.scrollTo(0, 0);
+      }
+
+      function showPrev() {
+        const idx = BOOKS.findIndex((b) => b.id === currentBookId);
+        if (idx > 0) showDetail(BOOKS[idx - 1].id);
+      }
+      function showNext() {
+        const idx = BOOKS.findIndex((b) => b.id === currentBookId);
+        if (idx < BOOKS.length - 1) showDetail(BOOKS[idx + 1].id);
+      }
+
+      function toggleSave() {
+        if (savedBooks.has(currentBookId)) savedBooks.delete(currentBookId);
+        else savedBooks.add(currentBookId);
+        const saved = savedBooks.has(currentBookId);
+        document.getElementById("btnSave").innerHTML = `
+    <svg viewBox="0 0 24 24" fill="${saved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" width="18" height="18">
+      <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/>
+    </svg>
+    ${saved ? "Tersimpan" : "Simpan"}`;
+      }
+
+      function openVideoModal() {
+        document.getElementById("videoModal").classList.add("open");
+      }
+      function closeVideoModal() {
+        document.getElementById("videoModal").classList.remove("open");
+      }
+      function closeModalOutside(e) {
+        if (e.target === document.getElementById("videoModal"))
+          closeVideoModal();
+      }
+
+      function setRating(r) {
+        userRating = r;
+        updateStarUI();
+      }
+      function updateStarUI() {
+        document.querySelectorAll("#starRate span").forEach((s, i) => {
+          s.classList.toggle("active", i < userRating);
+        });
+      }
+      function submitComment() {
+        const text = document.getElementById("commentInput").value.trim();
+        if (!text || !userRating) {
+          alert("Tulis komentar dan pilih rating dulu ya!");
+          return;
+        }
+        const book = BOOKS.find((b) => b.id === currentBookId);
+        book.comments.unshift({
+          name: "Kamu",
+          date: "Baru saja",
+          rating: userRating,
+          text,
+          initials: "KM",
+        });
+        document.getElementById("commentInput").value = "";
+        userRating = 0;
+        updateStarUI();
+        renderComments(book);
+      }
+
+      function renderComments(book) {
+        document.getElementById("commentsTitle").textContent =
+          `Komentar (${book.comments.length})`;
+        if (book.comments.length === 0) {
+          document.getElementById("commentList").innerHTML = `
+      <div style="text-align:center;padding:2rem;color:var(--text-light);font-size:14px">
+        Belum ada komentar. Jadilah yang pertama!
+      </div>`;
+          return;
+        }
+        document.getElementById("commentList").innerHTML = book.comments
+          .map(
+            (c) => `
+    <div class="comment-item">
+      <div class="comment-header">
+        <div class="comment-user">
+          <div class="avatar">${c.initials}</div>
+          <div>
+            <div class="comment-name">${c.name}</div>
+            <div class="comment-date">${c.date}</div>
+          </div>
+        </div>
+        <div class="comment-stars">${getStars(c.rating)}</div>
+      </div>
+      <div class="comment-text">${c.text}</div>
+    </div>
+  `,
+          )
+          .join("");
+      }
+
+      renderCategories();
+      renderBooks();
+    </script>
+  </body>
+</html>
